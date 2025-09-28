@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Planner</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="text-white">
+  <div class="container mx-auto max-w-4xl p-4 md:p-8">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="animate-on-load text-4xl md:text-5xl font-bold tracking-tight">
+        <i class="fas fa-brain mr-2 text-indigo-400"></i> Smart Study Planner
+      </h1>
+      <p class="animate-on-load delay-200ms text-white mt-2">
+        Organize your goals, boost your productivity.
+      </p>
+    </header>
+
+    <!-- Task Input Form -->
+    <section class="animate-on-load delay-400ms glass-container rounded-xl p-6 mb-8 shadow-2xl">
+      <h2 class="text-2xl font-semibold mb-4 border-b-2 border-indigo-400 pb-2">Add a New Goal</h2>
+      <form id="task-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div class="col-span-1 md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="task-input" class="block text-sm font-medium text-gray-300 mb-1">Goal / Task</label>
+            <input type="text" id="task-input" placeholder="e.g., Finish Chapter 5"
+              class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+              required />
+          </div>
+          <div>
+            <label for="subject-input" class="block text-sm font-medium text-gray-300 mb-1">Subject</label>
+            <input type="text" id="subject-input" placeholder="e.g., Physics"
+              class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+              required />
+          </div>
+        </div>
+        <div>
+          <label for="due-date-input" class="block text-sm font-medium text-gray-300 mb-1">Due Date</label>
+          <input type="date" id="due-date-input"
+            class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+            required />
+        </div>
+        <button type="submit"
+          class="w-full md:col-span-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg px-4 py-3 text-white font-semibold transition shadow-lg hover:shadow-indigo-500/50 flex items-center justify-center">
+          <i class="fas fa-plus mr-2"></i> Add Goal
+        </button>
+      </form>
+    </section>
+
+    <!-- Task List Section -->
+    <section class="animate-on-load delay-600ms glass-container rounded-xl p-6 shadow-2xl">
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-4 border-b-2 border-indigo-400 pb-2">
+        <h2 class="text-2xl font-semibold mb-2 sm:mb-0">Your Study Timeline</h2>
+        <div class="flex items-center space-x-2">
+          <label for="sort-tasks" class="text-sm">Sort by:</label>
+          <select id="sort-tasks"
+            class="bg-gray-800/50 border border-gray-600 rounded-md px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="due-date">Due Date</option>
+            <option value="subject">Subject</option>
+          </select>
+        </div>
+      </div>
+      <div id="task-list" class="space-y-4">
+        <!-- Tasks will be dynamically inserted here -->
+        <p id="empty-message" class="text-center text-gray-400 py-8">
+          Your planner is empty. Add a goal to get started!
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
